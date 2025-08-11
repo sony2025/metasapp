@@ -3,21 +3,20 @@ import { Outlet } from "react-router";
 import Aside from "./Aside";
 import Encabezado from "./Encabezado";
 import Pie from "./Pie";
-import estilos from "./Layout.module.css";
 
 function Layout({ privado }) {
 
   return (
-    <>
+    <div className="min-h-screen flex flex-col">
       <Encabezado></Encabezado>
-      <main className={estilos.main}>
-        {privado && <Aside />}
-        <section className={estilos.section}>
+      <main className="flex-1 flex">
+        <Aside />
+        <section className="flex-1 overflow-y-auto p-4">
           <Outlet></Outlet>
         </section>
       </main>
       <Pie></Pie>
-    </>
+    </div>
   );
 }
 

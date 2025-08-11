@@ -6,7 +6,7 @@ import Vinculo from "./Vinculo";
 
 function Encabezado() {
   return (
-    <header className={estilos.ecabezado}>
+    <header className={`${estilos.ecabezado} bg-black h-xl`}>
       <div className={estilos.contenedor}>
         <LogoSVG className={estilos.logo} />
         <a className={estilos.titulo} href="/">
