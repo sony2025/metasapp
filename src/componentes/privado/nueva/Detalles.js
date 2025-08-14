@@ -2,7 +2,7 @@ import React from "react";
 import { useEffect, useState, useContext } from "react";
 import { useNavigate, useParams } from "react-router";
 import { ContextoMetas } from "../../../memoria/Metas";
-import { actualizarMeta, borrarMeta, crearMeta } from "../../../servicios/Metas";
+import { actualizarMeta, borrarMeta } from "../../../servicios/Metas";
 function Detalles() {
   const { id } = useParams();
 
@@ -38,8 +38,15 @@ function Detalles() {
 
   const enCrear = async (evento) => {
     evento.preventDefault();
-    const meta = await crearMeta(form);
-    enviar({ tipo: "crear", meta });
+    
+    // Crear meta con ID único basado en timestamp
+    const metaConId = {
+      ...form,
+      id: Date.now().toString()
+    };
+    
+    // Para desarrollo local, agregamos directamente al contexto sin API
+    enviar({ tipo: "crear", meta: metaConId });
     regresar();
   };
 
@@ -62,7 +69,11 @@ function Detalles() {
   };
 
   const frecuencias = ["día", "semana", "mes", "año"];
-  const iconos = ["💻", "🏃‍♂️", "📚", "✈️", "💵"];
+  const iconos = [
+    "🏃‍♂️", "�‍♂️", "⛸️", "🎵", "📚", "💧", 
+    "🚴‍♂️", "🧘‍♂️", "🎯", "💪", "🎨", "🌱",
+    "🍎", "😴", "📝", "🎸", "🎤", "⚽", "💻", "✈️", "💵"
+  ];
 
   return (
     <div className="tarjeta">
